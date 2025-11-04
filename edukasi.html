@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edukasi Kesehatan Mental</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .accordion {
+            background: rgba(255,255,255,0.85);
+            color: #4a148c;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            text-align: left;
+            border: none;
+            outline: none;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: 0.3s;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .accordion:hover {
+            background-color: #d1c4e9;
+        }
+
+        .accordion.active {
+            background-color: #9575cd;
+            color: white;
+        }
+
+        .panel {
+            padding: 0 20px;
+            background: rgba(255,255,255,0.95);
+            display: none;
+            overflow: hidden;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+        }
+
+        .panel p {
+            margin: 15px 0;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .panel ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .panel li {
+            margin-bottom: 8px;
+        }
+
+        .content h2 {
+            text-align: center;
+            color: #4a148c;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="navbar">
+            <div class="logo">🧠 Diagnosis Kesehatan Mental</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="diagnosa.html">Diagnosa</a></li>
+                <li><a href="#" class="active">Edukasi</a></li>
+                <li><a href="riwayat.html">Riwayat Tes</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Konten -->
+    <div class="content">
+        <h2>Edukasi dan Tips Kesehatan Mental</h2>
+        <p>Pelajari lebih lanjut tentang gangguan kesehatan mental umum seperti stres, kecemasan, dan depresi — serta cara mengatasinya.</p>
+        <br>
+
+        <!-- STRES -->
+        <button class="accordion">1. Stres</button>
+        <div class="panel">
+            <p><strong>Penjelasan:</strong> Stres adalah reaksi alami tubuh terhadap tekanan, tuntutan, atau perubahan. Jika dibiarkan berlarut-larut, stres dapat memengaruhi kesehatan fisik dan mental.</p>
+            <p><strong>Tips Mengatasi Stres:</strong></p>
+            <ul>
+                <li>Atur waktu antara pekerjaan dan istirahat dengan baik.</li>
+                <li>Lakukan hobi yang menyenangkan untuk mengurangi ketegangan.</li>
+                <li>Olahraga ringan seperti yoga atau jalan kaki.</li>
+                <li>Hindari menunda pekerjaan agar tidak menumpuk.</li>
+                <li>Ceritakan perasaanmu pada orang yang kamu percaya.</li>
+            </ul>
+        </div>
+
+        <!-- KECEMASAN -->
+        <button class="accordion">2. Kecemasan (Anxiety)</button>
+        <div class="panel">
+            <p><strong>Penjelasan:</strong> Kecemasan muncul ketika seseorang merasa khawatir atau takut berlebihan terhadap sesuatu yang belum tentu terjadi. Jika berlebihan, bisa mengganggu aktivitas sehari-hari.</p>
+            <p><strong>Tips Mengurangi dan Mencegah Kecemasan:</strong></p>
+            <ul>
+                <li>Latihan pernapasan dalam untuk menenangkan diri.</li>
+                <li>Kurangi konsumsi kafein dan gula berlebih.</li>
+                <li>Fokus pada masa kini dengan mindfulness.</li>
+                <li>Tulis perasaan di jurnal untuk meredakan beban pikiran.</li>
+                <li>Konsultasikan ke ahli bila kecemasan terus berlanjut.</li>
+            </ul>
+        </div>
+
+        <!-- DEPRESI -->
+        <button class="accordion">3. Depresi</button>
+        <div class="panel">
+            <p><strong>Penjelasan:</strong> Depresi adalah gangguan suasana hati yang menyebabkan kesedihan mendalam, kehilangan minat, dan kelelahan emosional dalam waktu lama.</p>
+            <p><strong>Tips Mengelola Depresi:</strong></p>
+            <ul>
+                <li>Bangun rutinitas harian dan tetap aktif secara fisik.</li>
+                <li>Hindari menyendiri, cobalah berbicara dengan teman atau keluarga.</li>
+                <li>Catat hal-hal positif setiap hari.</li>
+                <li>Kurangi konsumsi alkohol atau obat-obatan terlarang.</li>
+                <li>Cari bantuan profesional jika gejala semakin berat.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Website Diagnosis Kesehatan Mental </p>
+    </footer>
+
+    <!-- Script untuk buka/tutup accordion -->
+    <script>
+        const acc = document.getElementsByClassName("accordion");
+        for (let i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function () {
+                this.classList.toggle("active");
+                const panel = this.nextElementSibling;
+                if (panel.style.display === "block") {
+                    panel.style.display = "none";
+                } else {
+                    panel.style.display = "block";
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

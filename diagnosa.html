@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnosis Kesehatan Mental</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: linear-gradient(to bottom, #f6f3ff, #ffffff);
+      color: #333;
+    }
+
+    header {
+      background-color: #8052ff;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav a {
+      color: #e6e6e6;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #ffcb2b;
+    }
+
+    main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 80vh;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 600px;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0,0,0,0.1);
+      transition: all 0.3s ease-in-out;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    h2 {
+      color: #4b2d8b;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    p#deskripsi {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .pertanyaan {
+      font-size: 18px;
+      font-weight: 500;
+      margin: 20px 0;
+      min-height: 60px;
+      color: #222;
+      transition: opacity 0.5s;
+    }
+
+    .tombol {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 10px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background-color: #8052ff;
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #5b36cc;
+      transform: scale(1.05);
+    }
+
+    .hasil {
+      margin-top: 25px;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.6;
+      color: #1f2d3a;
+    }
+
+    footer {
+      background-color: #8052ff;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+    /* Animasi fade antar pertanyaan */
+    .fade {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>🧠 Diagnosis Kesehatan Mental</h1>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="diagnosa.html" class="active">Diagnosa</a>
+      <a href="edukasi.html">Edukasi</a>
+      <a href="riwayat.html">Riwayat Tes</a>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="card">
+      <h2>Kuesioner Diagnosis</h2>
+      <p id="deskripsi">Jawab pertanyaan berikut dengan jujur untuk melihat indikasi gangguan mental Anda.</p>
+
+      <div id="pertanyaanBox" class="pertanyaan"></div>
+
+      <div class="tombol" id="opsi">
+        <button onclick="jawab('ya')">Ya</button>
+        <button onclick="jawab('tidak')">Tidak</button>
+      </div>
+
+      <div id="hasil" class="hasil"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 Website Diagnosis Kesehatan Mental
+  </footer>
+
+  <script>
+    const pertanyaan = [
+      { kode: "G001", teks: "Apakah Anda sering merasa sulit tidur atau istirahat dengan tenang?" },
+      { kode: "G002", teks: "Apakah Anda pernah merasa sesak atau sulit bernafas secara tiba-tiba?" },
+      { kode: "G003", teks: "Apakah Anda mudah marah terhadap orang di sekitar?" },
+      { kode: "G004", teks: "Apakah Anda kesulitan bersantai karena tekanan tugas atau pekerjaan?" },
+      { kode: "G005", teks: "Apakah Anda merasa tidak bersemangat dan tidak berguna?" },
+      { kode: "G006", teks: "Apakah Anda merasa tidak percaya diri terhadap kemampuan Anda?" },
+      { kode: "G007", teks: "Apakah Anda merasa kehilangan motivasi hidup?" },
+      { kode: "G008", teks: "Apakah Anda sulit tenang dan mudah panik?" },
+      { kode: "G009", teks: "Apakah Anda sering merasa khawatir terhadap masa depan?" },
+      { kode: "G010", teks: "Apakah Anda merasa gugup saat berbicara di depan orang lain?" },
+      { kode: "G011", teks: "Apakah Anda takut berlebihan menghadapi ujian atau tekanan?" },
+      { kode: "G012", teks: "Apakah Anda merasa daya ingat Anda menurun?" },
+      { kode: "G013", teks: "Apakah Anda sering menangis tanpa alasan jelas?" },
+      { kode: "G014", teks: "Apakah Anda mudah gugup dalam situasi sosial?" },
+      { kode: "G015", teks: "Apakah Anda merasa masa depan Anda suram?" }
+    ];
+
+    const rules = {
+      depresi: ["G001", "G005", "G007", "G012", "G015"],
+      stres: ["G004", "G005", "G006", "G008", "G013"],
+      kecemasan: ["G002", "G009", "G010", "G011", "G014"]
+    };
+
+    let index = 0;
+    let jawaban = {};
+
+    const pertanyaanBox = document.getElementById("pertanyaanBox");
+    const hasilBox = document.getElementById("hasil");
+    const opsi = document.getElementById("opsi");
+
+    tampilkanPertanyaan();
+
+    function tampilkanPertanyaan() {
+      if (index < pertanyaan.length) {
+        pertanyaanBox.classList.add("fade");
+        setTimeout(() => {
+          pertanyaanBox.textContent = pertanyaan[index].teks;
+          pertanyaanBox.classList.remove("fade");
+        }, 300);
+      } else {
+        hitungHasil();
+      }
+    }
+
+    function jawab(pilihan) {
+      jawaban[pertanyaan[index].kode] = pilihan;
+      index++;
+      tampilkanPertanyaan();
+    }
+
+    function hitungHasil() {
+      opsi.style.display = "none";
+      pertanyaanBox.style.display = "none";
+
+      let hasilAkhir = "";
+
+      for (let gangguan in rules) {
+        let cocok = rules[gangguan].filter(k => jawaban[k] === "ya").length;
+        let persen = (cocok / rules[gangguan].length) * 100;
+
+        if (persen >= 20) {
+          hasilAkhir += `<p><b>${gangguan.toUpperCase()}</b>: ${persen.toFixed(0)}% gejala cocok</p>`;
+        }
+      }
+
+      if (!hasilAkhir) hasilAkhir = "<p>Tidak ada indikasi gangguan mental yang signifikan.</p>";
+
+      hasilBox.innerHTML = `<h3>Hasil Diagnosa:</h3>${hasilAkhir}`;
+    }
+  </script>
+</body>
+</html>
